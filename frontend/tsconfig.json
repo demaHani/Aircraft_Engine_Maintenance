@@ -1,0 +1,22 @@
+// TypeScript settings. TypeScript = JavaScript with types; `npm run build` and `npm run typecheck` check the whole
+// src/ folder with these rules before anything is bundled. (tsconfig files may contain comments like this one.)
+{
+  // All compiler options live inside this object.
+  "compilerOptions": {
+    "target": "ES2020",                     // JavaScript version to check against
+    "lib": ["ES2022", "DOM", "DOM.Iterable"], // built-in APIs available: modern JavaScript + the browser
+    "module": "ESNext",                     // import/export syntax
+    "moduleResolution": "bundler",          // resolve imports the way Vite does
+    "jsx": "react-jsx",                     // understand JSX (<Component />) for React 17+
+    "strict": true,                         // strictest type checking (e.g. null must be handled explicitly)
+    "noUnusedLocals": true,                 // an unused variable is an error...
+    "noUnusedParameters": true,             // ...and so is an unused function parameter
+    "noFallthroughCasesInSwitch": true,     // a switch case must end with break/return, not fall into the next case
+    "skipLibCheck": true,                   // do not type-check third-party libraries
+    "isolatedModules": true,                // every file must compile on its own (needed by Vite)
+    "noEmit": true,                         // only check; Vite produces the actual JavaScript
+    "types": ["vite/client"]                // know about Vite-specific imports (e.g. importing .css files)
+  },
+  // The folders TypeScript checks: only src.
+  "include": ["src"]
+}

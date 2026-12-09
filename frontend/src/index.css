@@ -1,0 +1,122 @@
+/*
+  Global styles, loaded once by src/main.tsx.
+  Most styling is Tailwind utility classes written on the elements in the .tsx files; at build time only the classes in use become CSS.
+*/
+/* Load the Inter font for text, from Google Fonts (allowed by the backend's CSP). */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+/* Load the JetBrains Mono font for numbers and IDs. */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
+/* Switch Tailwind on; it generates CSS only for the class names used in the components. */
+@import 'tailwindcss';
+
+/* Theme tokens are shared by utility classes; the rest of the rules establish the base canvas beneath every React page. */
+@theme {
+  /* The default text font: Inter, then the system font if Inter is missing. */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  /* The monospace font for numbers and IDs, with generic fallbacks. */
+  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+}
+
+/* Keep element sizing predictable so the fixed-height app shell and scrollable page regions fit together. */
+* {
+  /* Padding and borders count inside an element's stated width and height. */
+  box-sizing: border-box;
+}
+
+/* The page, the body and the React root fill the full window height, with no outer margin. */
+html,
+body,
+#root {
+  /* Fill the whole window height. */
+  height: 100%;
+  /* Remove the browser's default outer margin. */
+  margin: 0;
+}
+
+/* The base look of the page: font, light background, dark text, and smoother text rendering. */
+body {
+  /* Use the sans-serif font defined above. */
+  font-family: var(--font-sans);
+  /* A very light grey-blue page background. */
+  background-color: #f5f7fa;
+  /* Dark slate text. */
+  color: #1e293b;
+  /* Smooth the edges of text on Chrome and Safari (macOS). */
+  -webkit-font-smoothing: antialiased;
+  /* Smooth the edges of text on Firefox (macOS). */
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Keep scrollbars subtle across the dashboard's independently scrolling panels. */
+/* The scrollbar's width and height in Chrome and Safari: 5 pixels. */
+::-webkit-scrollbar {
+  /* The vertical scrollbar width. */
+  width: 5px;
+  /* The horizontal scrollbar height. */
+  height: 5px;
+}
+/* The track the thumb slides in: fully transparent so only the thumb shows. */
+::-webkit-scrollbar-track {
+  /* No background colour. */
+  background: transparent;
+}
+/* The draggable part of the scrollbar: a light grey rounded bar. */
+::-webkit-scrollbar-thumb {
+  /* Light grey. */
+  background: #cbd5e1;
+  /* Rounded ends. */
+  border-radius: 3px;
+}
+/* The thumb turns a darker grey when the mouse is over it. */
+::-webkit-scrollbar-thumb:hover {
+  /* A darker grey on hover. */
+  background: #94a3b8;
+}
+
+/* A class that applies the monospace font to any element. */
+.font-mono {
+  /* Use the monospace font defined above. */
+  font-family: var(--font-mono);
+}
+
+/* Batch processing visual: data "flowing" into the stage that is running, and an indeterminate bar for stages
+   whose duration cannot be measured. Both only animate between real backend states. */
+/* The animation: it shifts the background stripes 32 pixels to the right over one cycle. */
+@keyframes aeroguard-flow {
+  /* Start at the left edge. */
+  from { background-position: 0 0; }
+  /* End shifted 32 pixels right. */
+  to { background-position: 32px 0; }
+}
+
+/* The moving blue stripes shown on a stage that is running with data flowing in. */
+.data-flow {
+  /* Alternating light and dark blue stripes, each a quarter of the 32-pixel pattern. */
+  background-image: linear-gradient(90deg, #bfdbfe 0 25%, #2563eb 25% 50%, #bfdbfe 50% 75%, #2563eb 75%);
+  /* One repeat of the pattern is 32 pixels wide and fills the height. */
+  background-size: 32px 100%;
+  /* Run the flow animation forever, linearly, in 0.9 seconds per cycle. */
+  animation: aeroguard-flow 0.9s linear infinite;
+}
+
+/* The diagonal striped bar shown while a stage's duration is unknown. */
+.progress-indeterminate {
+  /* Diagonal blue and lighter blue stripes, repeating. */
+  background-image: repeating-linear-gradient(-45deg, #2563eb 0 10px, #60a5fa 10px 20px);
+  /* One repeat of the stripes is 28 pixels wide. */
+  background-size: 28px 100%;
+  /* Run the flow animation forever, linearly, in 0.8 seconds per cycle. */
+  animation: aeroguard-flow 0.8s linear infinite;
+}
+
+/* Users who ask their system to reduce motion get still images instead of animations. */
+@media (prefers-reduced-motion: reduce) {
+  /* Stop the flow and indeterminate stripes, the ping pulse and the spinner. */
+  .data-flow,
+  .progress-indeterminate,
+  .animate-ping,
+  .animate-spin {
+    /* Switch the animation off. */
+    animation: none;
+  }
+}

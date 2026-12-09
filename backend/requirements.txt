@@ -1,0 +1,23 @@
+# Python packages the backend needs. Install them into the virtual environment from the backend folder:
+#   .venv\Scripts\python.exe -m pip install -r requirements.txt     (Windows, no activation needed)
+# "==" pins an exact version: these are the versions the automated tests and the AI parity checks were run with.
+# A line ending in `; sys_platform ...` is installed only on matching operating systems.
+#
+# Web
+Flask==3.1.3            # web framework: URL routes, requests, JSON responses
+python-dotenv==1.2.4    # reads the project's .env file into environment variables (app/config.py)
+# Auth
+PyJWT==2.15.1           # signed sign-in tokens (app/security/tokens.py)
+# AI engine. xgboost and scikit-learn must match the versions the AI team saved the model artifacts with
+# (xgboost 3.4.1, scikit-learn 1.6.1); tests/test_ai_parity.py fails if the results drift.
+numpy==2.5.5           # fast numeric arrays
+pandas==2.3.3           # tables in memory (CSV validation, AI preprocessing)
+scikit-learn==1.6.1     # Isolation Forest anomaly models
+joblib==1.6.0           # loads the saved .joblib model files
+# CPU-only build (no multi-GPU NCCL download); macOS has no xgboost-cpu wheel and its xgboost wheel is CPU-only.
+xgboost-cpu==3.4.1; sys_platform != "darwin"
+xgboost==3.4.1; sys_platform == "darwin"
+# Groq explanations
+requests==2.34.2        # HTTP client used to call the Groq API (app/ai/groq_narrator.py)
+# PDF reports
+reportlab==5.1.2        # draws the PDF engine reports (app/reports/pdf_builder.py)

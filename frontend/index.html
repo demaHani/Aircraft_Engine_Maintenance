@@ -1,0 +1,18 @@
+<!doctype html>
+<!--
+  The only HTML page of AeroGuard (a "single-page application").
+  The browser loads this page once; src/main.tsx then draws the whole interface inside <div id="root">,
+  and React swaps pages in place without loading new HTML. `npm run build` copies this file into dist/
+  with the script tag pointing to the bundled JavaScript.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AeroGuard · Engine Health Platform</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
